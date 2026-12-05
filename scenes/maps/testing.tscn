@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c10b23bsimwtw" path="res://icon.svg" id="1_288sl"]
 [ext_resource type="PackedScene" uid="uid://dlit2butf3f6d" path="res://scenes/actors/link/link.tscn" id="1_y6shi"]
+[ext_resource type="PackedScene" uid="uid://ci6g5sfawb4lr" path="res://scenes/actors/enemy/test/test_enemy.tscn" id="3_lu7ur"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y6shi"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -37,6 +38,9 @@ size = Vector3(20, 1, 20)
 
 [node name="Camera3D" type="Camera3D" parent="Link" unique_id=127988782]
 transform = Transform3D(1, 0, 0, 0, 0.6959128, 0.7181263, 0, -0.7181263, 0.6959128, -9.536743e-07, 3.3725572, 2.8145332)
+
+[node name="Enemy" parent="." unique_id=1615277433 instance=ExtResource("3_lu7ur")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.5, 3.5)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1664469113]
 transform = Transform3D(0.6451006, -0.76409763, 0, 0.76409763, 0.6451006, 0, 0, 0, 1, 1.6979356, 0.74712896, -2.8199239)

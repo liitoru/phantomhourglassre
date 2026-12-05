@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://lso02g1rniue"]
+
+[ext_resource type="Script" uid="uid://bbvvacof7aqe1" path="res://scenes/actors/components/damage_component.gd" id="1_ou0yd"]
+
+[node name="DamageComponent" type="Area3D" unique_id=627706220]
+collision_layer = 1024
+collision_mask = 1024
+script = ExtResource("1_ou0yd")

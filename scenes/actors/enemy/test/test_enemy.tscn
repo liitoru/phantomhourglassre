@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ci6g5sfawb4lr"]
+
+[ext_resource type="Texture2D" uid="uid://c10b23bsimwtw" path="res://icon.svg" id="1_i73qg"]
+[ext_resource type="PackedScene" uid="uid://lso02g1rniue" path="res://scenes/actors/components/damage_component.tscn" id="2_x3k27"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x3k27"]
+albedo_color = Color(8.151837, 3.0628366, 3.2412236, 0.91300005)
+albedo_texture = ExtResource("1_i73qg")
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_8xo7f"]
+material = SubResource("StandardMaterial3D_x3k27")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p1of7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8xo7f"]
+size = Vector3(1.1, 1.1, 1.1)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1615277433]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=195314141]
+mesh = SubResource("BoxMesh_8xo7f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1470691054]
+shape = SubResource("BoxShape3D_p1of7")
+
+[node name="DamageComponent" parent="." unique_id=627706220 instance=ExtResource("2_x3k27")]
+dmg_value = 0
+dmg_link_value = 2
+knockback = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageComponent" unique_id=616843830]
+shape = SubResource("BoxShape3D_8xo7f")

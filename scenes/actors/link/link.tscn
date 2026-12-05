@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://c063wyx8musl4" path="res://scenes/actors/components/ray_cast_component.tscn" id="6_lccqm"]
 [ext_resource type="Script" uid="uid://cryuvuaalhggk" path="res://scenes/actors/link/scripts/player_rolled_state.gd" id="7_51xpe"]
 [ext_resource type="Script" uid="uid://lkf02ippdxbi" path="res://scenes/actors/link/scripts/player_jumped_state.gd" id="8_48cgp"]
+[ext_resource type="PackedScene" uid="uid://bqq3u6v7c5oo7" path="res://scenes/actors/components/health_component.tscn" id="15_3d5pr"]
+[ext_resource type="Script" uid="uid://cohvoof0j256t" path="res://scenes/actors/link/scripts/player_hurt_state.gd" id="15_osodq"]
 [ext_resource type="Script" uid="uid://c2vut0gw8en21" path="res://scenes/actors/link/scripts/player_falling_state.gd" id="16_qv0e1"]
 [ext_resource type="Script" uid="uid://bupkak8tfbcop" path="res://scenes/actors/link/scripts/player_landed_state.gd" id="17_gd1na"]
 [ext_resource type="Script" uid="uid://fuyqdljd11ph" path="res://scenes/actors/link/scripts/animation_tree_manager.gd" id="24_06d6r"]
@@ -73,6 +75,10 @@ size = Vector3(0.39, 0.045, 0.1)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_51xpe"]
 radius = 0.24707031
 height = 1.4132557
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3d5pr"]
+radius = 0.24707031
+height = 1.705
 
 [node name="Link" type="CharacterBody3D" unique_id=982857109]
 physics_interpolation_mode = 1
@@ -184,6 +190,12 @@ visible = false
 billboard = 1
 text = "Landed"
 
+[node name="PlayerHurtState" type="Node3D" parent="StateMachine" unique_id=94474938]
+script = ExtResource("15_osodq")
+
+[node name="RecoverTimer" type="Timer" parent="StateMachine/PlayerHurtState" unique_id=1602813511]
+wait_time = 0.12
+
 [node name="LinkMesh" type="Node3D" parent="." unique_id=1455390459]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LinkMesh" unique_id=1093022126]
@@ -198,8 +210,17 @@ mesh = SubResource("BoxMesh_8xo7f")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.706706, 0)
 shape = SubResource("CapsuleShape3D_51xpe")
 
+[node name="HealthComponent" parent="." unique_id=1024416242 instance=ExtResource("15_3d5pr")]
+use_invulnerable_timer = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HealthComponent" unique_id=1352813577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.706706, 0)
+visible = false
+shape = SubResource("CapsuleShape3D_3d5pr")
+
 [connection signal="timeout" from="StateMachine/PlayerRolledState/RollSpeedIncreaseTimer" to="StateMachine/PlayerRolledState" method="_on_roll_speed_increase_timer_timeout"]
 [connection signal="timeout" from="StateMachine/PlayerRolledState/RollFinishedTimer" to="StateMachine/PlayerRolledState" method="_on_roll_finished_timer_timeout"]
 [connection signal="timeout" from="StateMachine/PlayerRolledState/RollBonkTimer" to="StateMachine/PlayerRolledState" method="_on_roll_bonk_timer_timeout"]
 [connection signal="timeout" from="StateMachine/PlayerJumpedState/FallTimer" to="StateMachine/PlayerJumpedState" method="_on_fall_timer_timeout"]
 [connection signal="timeout" from="StateMachine/PlayerLandedState/RecoverTimer" to="StateMachine/PlayerLandedState" method="_on_recover_timer_timeout"]
+[connection signal="timeout" from="StateMachine/PlayerHurtState/RecoverTimer" to="StateMachine/PlayerHurtState" method="_on_recover_timer_timeout"]

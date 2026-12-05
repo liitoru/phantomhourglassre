@@ -15,27 +15,10 @@ var speed_modifiers: Dictionary[String, float] = {
 	"Rolling": 2.0,
 	"Jumping": 0.7,
 	"Landed": 0.0,
-	"Stabbing": 0.0,
-	"Slashing": 0.0,
-	"SpinAttacking": 0.0,
-	"ZTarget": 0.7,
-	"Dodging": 1.5,
-	"launching": 1.5,
-	"launching_up": 0.0,
-	"PickingUp": 0.0,
-	"Throwing": 0.0,
-	"UsingItem": 0.0,
-	"ItemGot": 0.0,
-	"Rebound": 0.0,
-	"Dizzy": 0.0,
-	"Cutscene": 0.0,
 }
 
 var acceleration_modifiers: Dictionary[String, float] = {
 	"Rolling": 20.0,
-	"JumpSlashing": 20.0,
-	"launching": 20.0,
-	"launching_up": 0.7,
 }
 
 var current_speed_mods: Array[String] = []
