@@ -196,6 +196,12 @@ script = ExtResource("15_osodq")
 [node name="RecoverTimer" type="Timer" parent="StateMachine/PlayerHurtState" unique_id=1602813511]
 wait_time = 0.12
 
+[node name="Label3D" type="Label3D" parent="StateMachine/PlayerHurtState" unique_id=35981402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5091033, 0)
+visible = false
+billboard = 1
+text = "Hurt"
+
 [node name="LinkMesh" type="Node3D" parent="." unique_id=1455390459]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LinkMesh" unique_id=1093022126]

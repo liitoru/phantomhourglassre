@@ -24,6 +24,7 @@ func enter_state():
 	my_actor.get_component("ModelRotationComponent").turn_weight = 40.0
 	recover_timer.stop()
 	recover_timer.start()
+	$Label3D.show()
 
 func exit_state():
 	super()
@@ -31,6 +32,7 @@ func exit_state():
 	my_actor.get_component("ModelRotationComponent").input_turn(true)
 	my_actor.get_component("ModelRotationComponent").turn_weight = turn_weight_keep
 	recover_timer.stop()
+	$Label3D.hide()
 
 func state_physics_process(_delta: float) -> void:
 	my_actor.get_component("ModelRotationComponent").face_towards_point(
